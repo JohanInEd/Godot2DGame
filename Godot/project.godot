@@ -1,0 +1,24 @@
+; Neon Éclat — Godot 4 project
+; Open this folder in Godot 4.3+. Autoloads + input map are configured below;
+; the input actions are ALSO registered at runtime by Boot (input_setup.gd) as a
+; safety net, so controls work even if this file is regenerated.
+
+config_version=5
+
+[application]
+
+config/name="Neon Éclat"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.3", "Forward Plus")
+
+[autoload]
+
+HitStop="*res://scripts/combat/hit_stop.gd"
+CombatVFX="*res://scripts/combat/combat_vfx.gd"
+Boot="*res://scripts/combat/input_setup.gd"
+
+[rendering]
+
+; HDR 2D lets colors > 1.0 exist so the WorldEnvironment glow can bloom them.
+viewport/hdr_2d=true
+environment/defaults/default_clear_color=Color(0.05, 0.05, 0.09, 1)

@@ -1,0 +1,53 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_pl"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="2_en"]
+
+[sub_resource type="RectangleShape2D" id="ground"]
+size = Vector2(2400, 60)
+
+[sub_resource type="RectangleShape2D" id="plat"]
+size = Vector2(260, 30)
+
+[sub_resource type="Environment" id="env"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 1.2
+glow_bloom = 0.35
+
+[node name="Main" type="Node2D"]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.22, 0.2, 0.34, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 380)
+
+[node name="GroundShape" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("ground")
+
+[node name="GroundVis" type="Polygon2D" parent="Ground"]
+color = Color(0.1, 0.09, 0.16, 1)
+polygon = PackedVector2Array(-1200, -30, 1200, -30, 1200, 30, -1200, 30)
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(320, 250)
+
+[node name="PlatShape" type="CollisionShape2D" parent="Platform"]
+shape = SubResource("plat")
+
+[node name="PlatVis" type="Polygon2D" parent="Platform"]
+color = Color(0.13, 0.12, 0.2, 1)
+polygon = PackedVector2Array(-130, -15, 130, -15, 130, 15, -130, 15)
+
+[node name="Player" parent="." instance=ExtResource("1_pl")]
+position = Vector2(-160, 300)
+
+[node name="Enemy" parent="." instance=ExtResource("2_en")]
+position = Vector2(120, 320)
+
+[node name="Enemy2" parent="." instance=ExtResource("2_en")]
+position = Vector2(280, 320)

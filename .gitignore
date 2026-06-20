@@ -1,0 +1,29 @@
+# ── Godot 4 ────────────────────────────────────────────────
+# Import cache & per-machine editor state (regenerated on open)
+.godot/
+/android/
+export_presets.cfg
+
+# ── Unity (only loose reference scripts are tracked) ────────
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Mm]emoryCaptures/
+[Uu]ser[Ss]ettings/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+.vs/
+.vsconfig
+
+# ── OS / editor cruft ──────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*~
